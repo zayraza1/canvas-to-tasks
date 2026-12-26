@@ -1,64 +1,11 @@
 /**
  * Canvas -> Google Tasks sync
  *
- * Copies assignments from your Canvas calendar into Google Tasks,
- * one list per course, and checks for changes every hour.
- * You do NOT need the "Deploy" button.
+ * Setup and help: https://github.com/zayraza1/canvas-to-tasks
  *
- * SETUP
- *
- * 1. Create the project
- *    - Go to https://script.google.com and click "New project".
- *    - Give it a name, such as "Canvas Sync".
- *    - Delete everything in Code.gs, paste in this whole file, click Save.
- *
- * 2. Turn on Google Tasks
- *    - In the left sidebar, click + next to "Services".
- *    - Choose "Google Tasks API" and click "Add".
- *
- * 3. Get your Canvas link
- *    - In Canvas, open "Calendar", then click "Calendar Feed".
- *    - Copy the link. Keep it private: anyone with it can read your calendar.
- *
- * 4. Save the link
- *    - In Apps Script, open "Project Settings" (gear icon).
- *    - Check that the time zone is right.
- *    - Under "Script properties", click "Add script property".
- *        Property: CANVAS_ICS_URL
- *        Value:    your Canvas link
- *    - Click "Save script properties". Do not paste the link into the code.
- *
- * 5. Check your courses
- *    - Go back to "Editor" (< > icon).
- *    - In the function dropdown at the top, pick detectCourses, click "Run".
- *    - Allow the permissions when asked, ticking all of them.
- *    - If you see "Google hasn't verified this app", click "Advanced", then
- *      "Go to (your project name)". Only do this for code you trust.
- *    - Your course names appear in the log at the bottom.
- *
- * 6. Choose courses (optional)
- *    - To sync only some, add their names to COURSES below, then Save.
- *
- * 7. Start syncing
- *    - Pick setup in the function dropdown and click "Run".
- *
- * 8. Check it worked
- *    - Open Google Tasks and look for your course lists.
- *    - "Triggers" (clock icon) should show syncCanvasToTasks.
- *
- * TO STOP: delete that trigger. Existing tasks stay where they are.
- *
- * IF SOMETHING GOES WRONG
- *    - "Tasks API is not enabled": repeat step 2.
- *    - "Missing Script Property": check the name in step 4 exactly.
- *    - "Canvas feed fetch failed": copy your Canvas link again.
- *    - Nothing synced: Canvas may have no recent or upcoming work.
- *
- * GOOD TO KNOW
- *    - Canvas only shares the last 30 days of past work.
- *    - Submitted assignments still show as open. Tick them off yourself.
- *    - A task you delete comes back on the next sync. Tick it off instead.
- *    - Google Tasks has no due times; the exact time is in each task's notes.
+ * Quick start: add the Google Tasks API under Services, add the
+ * CANVAS_ICS_URL script property, then run setup().
+ * Never paste your Canvas link into this code.
  */
 
 const CONFIG = {
